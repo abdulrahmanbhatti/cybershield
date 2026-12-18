@@ -18,7 +18,7 @@ export function PublicLayout() {
           <nav className="hidden items-center gap-1 lg:flex">
             {publicLinks.map(([label, to]) => <NavLink key={to} to={to} className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'text-emerald-700 dark:text-emerald-300' : 'text-paper-muted hover:text-paper-ink dark:text-muted dark:hover:text-ink'}`}>{label}</NavLink>)}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
             {user
               ? <Link to={user.role === 'admin' ? '/admin' : '/dashboard'} className="btn-primary hidden !py-2 sm:inline-flex">Open Dashboard</Link>
@@ -42,7 +42,7 @@ export function PublicLayout() {
           <div><h3 className="mb-3 font-bold">Explore</h3><ul className="space-y-2 text-sm">{publicLinks.map(([l, t]) => <li key={t}><Link className="text-paper-muted hover:text-emerald-600 dark:text-zinc-400" to={t}>{l}</Link></li>)}</ul></div>
           <div><h3 className="mb-3 font-bold">Popular tools</h3><ul className="space-y-2 text-sm">{TOOLS.slice(0, 5).map((t) => <li key={t.path}><Link className="text-paper-muted hover:text-emerald-600 dark:text-zinc-400" to={t.path}>{t.name}</Link></li>)}</ul></div>
         </div>
-        <div className="border-t border-paper-border py-4 text-center text-sm text-paper-muted dark:border-graphite-border dark:text-zinc-400">© {new Date().getFullYear()} CyberShield — Final Year / University Project. For education and awareness.</div>
+        <div className="border-t border-paper-border px-4 py-4 text-center text-sm text-paper-muted dark:border-graphite-border dark:text-zinc-400">© {new Date().getFullYear()} CyberShield — Final Year / University Project. For education and awareness.</div>
       </footer>
     </div>
   )
@@ -117,7 +117,7 @@ function DashboardShell({ admin = false }) {
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <aside className="drawer-in absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-paper-sidebar shadow-pop dark:bg-graphite-sidebar">
+          <aside className="drawer-in absolute inset-y-0 left-0 h-full w-72 max-w-[85vw] overflow-hidden bg-paper-sidebar shadow-pop dark:bg-graphite-sidebar">
             <button className="absolute right-3 top-4 z-10" onClick={() => setOpen(false)} aria-label="Close menu"><X size={22} /></button>
             <SidebarContent admin={admin} onNavigate={() => setOpen(false)} />
           </aside>
@@ -125,13 +125,13 @@ function DashboardShell({ admin = false }) {
       )}
       <div className="min-w-0 flex-1 lg:ml-72">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-paper-border bg-paper-bg/90 px-4 backdrop-blur dark:border-graphite-border dark:bg-graphite-bg/90 sm:px-6">
-          <div className="flex items-center gap-3">
-            <button className="grid h-10 w-10 place-items-center rounded-xl border border-paper-border dark:border-graphite-border lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
-            <p className="font-bold">{admin ? 'Admin Panel' : 'CyberShield Dashboard'}</p>
+          <div className="flex min-w-0 items-center gap-3">
+            <button className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-paper-border dark:border-graphite-border lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
+            <p className="truncate font-bold">{admin ? 'Admin Panel' : 'CyberShield Dashboard'}</p>
           </div>
-          <div className="flex items-center gap-3"><span className="hidden text-sm text-paper-muted dark:text-muted sm:block">{user.full_name}</span><ThemeToggle /></div>
+          <div className="flex shrink-0 items-center gap-3"><span className="hidden max-w-40 truncate text-sm text-paper-muted dark:text-muted md:block">{user.full_name}</span><ThemeToggle /></div>
         </header>
-        <main className="mx-auto max-w-7xl p-4 sm:p-6"><Outlet /></main>
+        <main className="mx-auto w-full min-w-0 max-w-7xl p-3 min-[400px]:p-4 sm:p-6"><Outlet /></main>
       </div>
     </div>
   )

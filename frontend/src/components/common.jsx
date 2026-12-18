@@ -26,7 +26,7 @@ export function ThemeToggle() {
 export function PageHeader({ title, subtitle, action }) {
   return (
     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-      <div><h1 className="text-[26px] font-extrabold tracking-tight">{title}</h1>{subtitle && <p className="mt-1 max-w-2xl text-paper-muted dark:text-muted">{subtitle}</p>}</div>
+      <div className="min-w-0"><h1 className="break-words text-[24px] font-extrabold tracking-tight sm:text-[26px]">{title}</h1>{subtitle && <p className="mt-1 max-w-2xl text-paper-muted dark:text-muted">{subtitle}</p>}</div>
       {action}
     </div>
   )
@@ -38,7 +38,7 @@ export function Loading({ text = 'Loading...' }) {
 
 export function EmptyState({ title = 'Nothing here yet', text = 'Your results will appear here.', action }) {
   return (
-    <div className="flex flex-col items-center px-6 py-14 text-center">
+    <div className="flex flex-col items-center px-2 py-10 text-center sm:px-6 sm:py-14">
       <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--tool)_12%,transparent)] text-[var(--tool)]"><Inbox size={28} /></span>
       <h3 className="font-bold">{title}</h3><p className="mt-1 max-w-sm text-sm text-paper-muted dark:text-muted">{text}</p>
       {action && <div className="mt-5">{action}</div>}
@@ -53,15 +53,15 @@ export function Alert({ type = 'error', children }) {
     : type === 'info'
       ? 'border-paper-border bg-paper-bg text-paper-ink dark:border-graphite-border dark:bg-graphite-inset dark:text-zinc-200'
       : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200'
-  return <div role="alert" className={`flex gap-2 rounded-xl border px-4 py-3 text-sm ${styles}`}>{type === 'success' ? <CheckCircle2 size={18} className="shrink-0" /> : <AlertTriangle size={18} className="shrink-0" />}<span>{children}</span></div>
+  return <div role="alert" className={`flex gap-2 rounded-xl border px-4 py-3 text-sm ${styles}`}>{type === 'success' ? <CheckCircle2 size={18} className="shrink-0" /> : <AlertTriangle size={18} className="shrink-0" />}<span className="min-w-0 break-words">{children}</span></div>
 }
 
 export function StatCard({ icon: Icon, label, value, hint, accent = '#10B981' }) {
   return (
     <div className="card !p-5">
-      <div className="flex items-center justify-between"><p className="text-sm font-medium text-paper-muted dark:text-muted">{label}</p>
-        {Icon && <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: `${accent}1f`, color: accent }}><Icon size={20} /></span>}</div>
-      <p className="mt-2 text-[28px] font-extrabold tracking-tight">{value ?? 0}</p>
+      <div className="flex items-start justify-between gap-3"><p className="min-w-0 break-words text-sm font-medium text-paper-muted dark:text-muted">{label}</p>
+        {Icon && <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: `${accent}1f`, color: accent }}><Icon size={20} /></span>}</div>
+      <p className="mt-2 break-all text-[26px] font-extrabold tracking-tight sm:text-[28px]">{value ?? 0}</p>
       {hint && <p className="mt-1 text-xs text-paper-muted dark:text-muted">{hint}</p>}
     </div>
   )
@@ -86,13 +86,13 @@ export function ConfirmDialog({ open, title, message, confirmLabel = 'Delete', b
   if (!open) return null
   return (
     <div className="fixed inset-0 z-[90] grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-graphite-card">
+      <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl dark:bg-graphite-card sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-lg font-extrabold">{title}</h2>
           <button type="button" onClick={onCancel} aria-label="Close" className="text-zinc-400 hover:text-paper-ink dark:hover:text-white"><X size={20} /></button>
         </div>
         <p className="mt-2 text-sm text-paper-muted dark:text-muted">{message}</p>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button type="button" className="btn-secondary" onClick={onCancel} disabled={busy}>Cancel</button>
           <button type="button" className="btn-danger" onClick={onConfirm} disabled={busy}>{busy ? 'Working...' : confirmLabel}</button>
         </div>
@@ -112,7 +112,7 @@ export function ListBlock({ title, items }) {
   return (
     <div><h3 className="mb-2 font-bold">{title}</h3>
       <ul className="space-y-1.5 text-sm text-paper-muted dark:text-zinc-300">
-        {items.map((item, i) => <li key={i} className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[var(--tool)]" /><span>{typeof item === 'string' ? item : JSON.stringify(item)}</span></li>)}
+        {items.map((item, i) => <li key={i} className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[var(--tool)]" /><span className="min-w-0 break-words">{typeof item === 'string' ? item : JSON.stringify(item)}</span></li>)}
       </ul></div>
   )
 }
@@ -126,7 +126,7 @@ export function ToolHeader({ icon: Icon, accent, title, subtitle, badge }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-[26px] font-extrabold tracking-tight">{title}</h1>
+          <h1 className="break-words text-[24px] font-extrabold tracking-tight sm:text-[26px]">{title}</h1>
           {badge && <span className="badge" style={{ background: `${accent}1f`, color: accent }}>{badge}</span>}
         </div>
         {subtitle && <p className="muted mt-1 max-w-2xl text-[15px]">{subtitle}</p>}
@@ -154,7 +154,7 @@ export function RiskRing({ score, label = 'Risk score' }) {
   const color = pct >= 60 ? '#F43F5E' : pct >= 30 ? '#F59E0B' : '#10B981'
   const r = 52; const c = 2 * Math.PI * r
   return (
-    <div className="relative h-[132px] w-[132px] shrink-0" role="img" aria-label={`${label} ${pct} out of 100`}>
+    <div className="relative h-[132px] w-[132px] max-w-full shrink-0 self-center sm:self-auto" role="img" aria-label={`${label} ${pct} out of 100`}>
       <svg viewBox="0 0 132 132" className="h-full w-full -rotate-90">
         <circle cx="66" cy="66" r={r} fill="none" stroke="rgba(161,161,170,.22)" strokeWidth="11" />
         <circle cx="66" cy="66" r={r} fill="none" stroke={color} strokeWidth="11" strokeLinecap="round"

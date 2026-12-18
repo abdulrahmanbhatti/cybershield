@@ -21,14 +21,14 @@ export function AdminDashboard() {
   return (
     <>
       <PageHeader title="Admin Dashboard" subtitle="Platform-wide statistics for CyberShield."
-        action={<div className="flex gap-2"><Link to="/admin/users" className="btn-primary"><Users size={16} />Manage Users</Link><Link to="/admin/quiz" className="btn-secondary"><HelpCircle size={16} />Manage Quiz</Link></div>} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">{cards.map(([Icon, label, value]) => <StatCard key={label} icon={Icon} label={label} value={value} />)}</div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-5">
-        <div className="card lg:col-span-3"><h2 className="mb-4 font-extrabold">Platform Activity</h2>
-          <div className="h-72"><Bar data={chartData(stats.activity_chart, 'Activities')} options={chartOptions} /></div>
+        action={<div className="flex flex-wrap gap-2"><Link to="/admin/users" className="btn-primary"><Users size={16} />Manage Users</Link><Link to="/admin/quiz" className="btn-secondary"><HelpCircle size={16} />Manage Quiz</Link></div>} />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">{cards.map(([Icon, label, value]) => <StatCard key={label} icon={Icon} label={label} value={value} />)}</div>
+      <div className="mt-6 grid gap-6 xl:grid-cols-5">
+        <div className="card xl:col-span-3"><h2 className="mb-4 font-extrabold">Platform Activity</h2>
+          <div className="chart-box h-60 sm:h-72"><Bar data={chartData(stats.activity_chart, 'Activities')} options={chartOptions} /></div>
           {!stats.activity_chart?.data?.some((v) => v > 0) && <p className="mt-3 text-center text-sm text-paper-muted dark:text-muted">No activity recorded yet.</p>}</div>
-        <div className="card lg:col-span-2"><h2 className="mb-4 font-extrabold">Tool Usage</h2>
-          <div className="h-72"><Doughnut data={doughnutData(stats.tool_usage)} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }} /></div></div>
+        <div className="card xl:col-span-2"><h2 className="mb-4 font-extrabold">Tool Usage</h2>
+          <div className="chart-box h-60 sm:h-72"><Doughnut data={doughnutData(stats.tool_usage)} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }} /></div></div>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {[['/admin/users', 'Manage Users', 'Activate, deactivate, change roles or delete accounts.'], ['/admin/quiz', 'Manage Quiz', 'Add, edit and delete awareness quiz questions.'], ['/admin/activities', 'All Activities', 'Filter platform activity by tool and date range.']].map(([to, title, desc]) => (
@@ -81,12 +81,12 @@ export function AdminUsers() {
         {error ? <Alert>{error}</Alert> : !users ? <Loading text="Loading users..." /> : users.length === 0
           ? <EmptyState title="No users found" text="Try a different search term." />
           : (
-            <div className="overflow-x-auto"><table className="w-full min-w-[820px] text-left text-sm">
+            <div className="table-wrap"><table className="w-full min-w-[820px] text-left text-sm">
               <thead><tr className="border-b border-paper-border text-paper-muted dark:border-graphite-border dark:text-zinc-400">
                 <th className="px-3 py-2.5 font-semibold">User</th><th className="px-3 py-2.5 font-semibold">Role</th><th className="px-3 py-2.5 font-semibold">Status</th><th className="px-3 py-2.5 font-semibold">Joined</th><th className="px-3 py-2.5 text-right font-semibold">Actions</th></tr></thead>
               <tbody>{users.map((u) => (
                 <tr key={u.id} className="border-b border-paper-border/60 last:border-0 dark:border-graphite-border/60">
-                  <td className="px-3 py-3"><p className="font-bold">{u.full_name}{u.id === me?.id && <span className="badge ml-2 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">You</span>}</p><p className="text-paper-muted dark:text-muted">{u.email}</p></td>
+                  <td className="max-w-56 px-3 py-3"><p className="break-words font-bold">{u.full_name}{u.id === me?.id && <span className="badge ml-2 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">You</span>}</p><p className="break-all text-paper-muted dark:text-muted">{u.email}</p></td>
                   <td className="px-3 py-3">
                     <select className="input !w-32 !py-1.5 capitalize" value={u.role} disabled={busyId === u.id || u.id === me?.id} aria-label={`Role for ${u.full_name}`}
                       onChange={(e) => update(u, { role: e.target.value })}>
@@ -158,8 +158,8 @@ export function AdminQuiz() {
   return (
     <>
       <PageHeader title="Manage Quiz Questions" subtitle="Add, edit or delete the questions users see in the Security Awareness Quiz." />
-      <div className="grid items-start gap-6 lg:grid-cols-5">
-        <form onSubmit={submit} className="card space-y-4 lg:col-span-2">
+      <div className="grid items-start gap-6 xl:grid-cols-5">
+        <form onSubmit={submit} className="card space-y-4 xl:col-span-2">
           <h2 className="font-extrabold">{editingId ? 'Edit Question' : 'Add New Question'}</h2>
           <Alert>{formError}</Alert>
           <div><label className="label" htmlFor="q-text">Question</label>
@@ -180,14 +180,14 @@ export function AdminQuiz() {
             {editingId && <button type="button" className="btn-secondary" onClick={resetForm}>Cancel</button>}
           </div>
         </form>
-        <div className="card lg:col-span-3">
+        <div className="card xl:col-span-3">
           <h2 className="mb-4 font-extrabold">Existing Questions {questions && `(${questions.length})`}</h2>
           {error ? <Alert>{error}</Alert> : !questions ? <Loading text="Loading questions..." /> : questions.length === 0
             ? <EmptyState title="No questions yet" text="Add the first quiz question using the form." />
             : <div className="space-y-4">{questions.map((q, i) => (
               <div key={q.id} className="rounded-2xl border border-paper-border p-4 dark:border-graphite-border">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="font-bold">{i + 1}. {q.question}</p>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <p className="min-w-0 flex-1 break-words font-bold">{i + 1}. {q.question}</p>
                   <div className="flex shrink-0 gap-1.5">
                     <button type="button" onClick={() => startEdit(q)} className="btn-secondary !px-2.5 !py-1.5 text-sm" aria-label="Edit question"><Pencil size={14} />Edit</button>
                     <button type="button" onClick={() => setToDelete(q)} className="btn-danger !px-2.5 !py-1.5 text-sm" aria-label="Delete question"><Trash2 size={14} /></button>
@@ -223,7 +223,7 @@ export function AdminActivities() {
   return (
     <>
       <PageHeader title="All Platform Activities" subtitle="Monitor every user's security checks. Filter by tool or date range." />
-      <form onSubmit={(e) => { e.preventDefault(); setPage(1); load(1) }} className="card mb-6 grid gap-3 !p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <form onSubmit={(e) => { e.preventDefault(); setPage(1); load(1) }} className="card mb-6 grid gap-3 !p-4 sm:grid-cols-2 xl:grid-cols-5">
         <div><label className="label" htmlFor="act-tool">Tool</label>
           <input id="act-tool" className="input" placeholder="e.g. URL Analyzer" value={filters.tool} onChange={set('tool')} /></div>
         <div><label className="label" htmlFor="act-from">Date from</label><input id="act-from" type="date" className="input" value={filters.date_from} onChange={set('date_from')} /></div>
@@ -260,21 +260,21 @@ export function AdminSettings() {
   return (
     <>
       <PageHeader title="Admin Settings" subtitle="Appearance and quick administration shortcuts." />
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 xl:grid-cols-2">
         <div className="card">
           <h2 className="font-extrabold">Appearance</h2>
           <p className="mt-1 text-sm text-paper-muted dark:text-muted">Saved in this browser. Current theme: <b className="capitalize">{theme}</b></p>
           <div className="mt-5 grid grid-cols-2 gap-3">
             {[['dark', 'Dark Mode', Moon], ['light', 'Light Mode', Sun]].map(([value, label, Icon]) => (
               <button key={value} type="button" onClick={() => setTheme(value)}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-4 font-bold transition ${theme === value ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-paper-border hover:border-emerald-400 dark:border-graphite-border'}`}>
+                className={`flex min-w-0 items-center justify-center gap-2 rounded-xl border px-2 py-4 text-sm font-bold transition min-[400px]:px-4 min-[400px]:text-base ${theme === value ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-paper-border hover:border-emerald-400 dark:border-graphite-border'}`}>
                 <Icon size={19} />{label}</button>
             ))}
           </div>
         </div>
         <div className="card">
           <h2 className="font-extrabold">Administration</h2>
-          <p className="mt-1 text-sm text-paper-muted dark:text-muted">Signed in as <b className="text-paper-ink dark:text-ink">{user?.email}</b> (admin).</p>
+          <p className="mt-1 break-all text-sm text-paper-muted dark:text-muted">Signed in as <b className="text-paper-ink dark:text-ink">{user?.email}</b> (admin).</p>
           <div className="mt-5 flex flex-col gap-3">
             <Link to="/admin/users" className="btn-primary">Manage Users</Link>
             <Link to="/admin/quiz" className="btn-secondary">Manage Quiz Questions</Link>

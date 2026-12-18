@@ -20,8 +20,8 @@ export function chartData(chart, label, color = '#10B981') {
 }
 export const chartOptions = {
   responsive: true, maintainAspectRatio: false,
-  plugins: { legend: { labels: { color: '#A1A1AA' } } },
-  scales: { x: { ticks: { color: '#A1A1AA' }, grid: { color: 'rgba(161,161,170,.14)' } }, y: { beginAtZero: true, ticks: { color: '#A1A1AA', precision: 0 }, grid: { color: 'rgba(161,161,170,.14)' } } },
+  plugins: { legend: { labels: { color: '#A1A1AA', boxWidth: 12, font: { size: 11 } } } },
+  scales: { x: { ticks: { color: '#A1A1AA', autoSkip: true, maxTicksLimit: 6, maxRotation: 45, minRotation: 0, font: { size: 11 } }, grid: { color: 'rgba(161,161,170,.14)' } }, y: { beginAtZero: true, ticks: { color: '#A1A1AA', precision: 0, maxTicksLimit: 6, font: { size: 11 } }, grid: { color: 'rgba(161,161,170,.14)' } } },
 }
 export function doughnutData(chart) {
   const colors = ['#10B981', '#F97316', '#A78BFA', '#D946EF', '#14B8A6', '#F59E0B', '#06B6D4', '#84CC16', '#EC4899', '#818CF8']
@@ -34,7 +34,7 @@ export function doughnutData(chart) {
 export function ActivityTable({ activities }) {
   if (!activities?.length) return <EmptyState title="No activity yet" text="Run any security tool and your checks will be listed here." action={<Link to="/tools/url-analyzer" className="btn-primary">Try the URL Analyzer</Link>} />
   return (
-    <div className="overflow-x-auto">
+    <div className="table-wrap">
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead><tr className="border-b border-paper-border text-paper-muted dark:border-graphite-border dark:text-zinc-400">
           <th className="px-3 py-2.5 font-semibold">Tool</th><th className="px-3 py-2.5 font-semibold">Type</th><th className="px-3 py-2.5 font-semibold">Result</th><th className="px-3 py-2.5 font-semibold">Status</th><th className="px-3 py-2.5 font-semibold">Date</th></tr></thead>
@@ -67,9 +67,9 @@ export function Dashboard() {
   ]
   return (
     <>
-      <div className="card mb-6 !p-7">
+      <div className="card mb-6 sm:!p-7">
         <p className="text-sm font-semibold text-accent">Welcome back,</p>
-        <h1 className="mt-1 text-[28px] font-extrabold tracking-tight">{profile?.full_name}</h1>
+        <h1 className="mt-1 break-words text-[24px] font-extrabold tracking-tight sm:text-[28px]">{profile?.full_name}</h1>
         <p className="muted mt-2 max-w-xl">Here is your security activity at a glance. Run a check, take the quiz, or download your report.</p>
         <div className="mt-5 flex flex-wrap gap-2 text-sm">
           <span className="badge inset">{profile?.email}</span>
@@ -78,20 +78,20 @@ export function Dashboard() {
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(([Icon, label, value, accent]) => <StatCard key={label} icon={Icon} label={label} value={value} accent={accent} />)}</div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-5">
-        <div className="card lg:col-span-3"><h2 className="mb-4 font-extrabold">Activity (last days)</h2>
-          <div className="h-72"><Line data={chartData(stats.activity_chart, 'Checks')} options={chartOptions} /></div>
+      <div className="mt-6 grid gap-6 xl:grid-cols-5">
+        <div className="card xl:col-span-3"><h2 className="mb-4 font-extrabold">Activity (last days)</h2>
+          <div className="chart-box h-60 sm:h-72"><Line data={chartData(stats.activity_chart, 'Checks')} options={chartOptions} /></div>
           {!stats.activity_chart?.data?.some((v) => v > 0) && <p className="mt-3 text-center text-sm text-paper-muted dark:text-muted">No activity recorded yet — your chart will fill in as you use the tools.</p>}</div>
-        <div className="card lg:col-span-2"><h2 className="mb-4 font-extrabold">Tool Usage</h2>
-          <div className="h-72"><Doughnut data={doughnutData(stats.tool_usage)} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#A1A1AA' } } } }} /></div></div>
+        <div className="card xl:col-span-2"><h2 className="mb-4 font-extrabold">Tool Usage</h2>
+          <div className="chart-box h-60 sm:h-72"><Doughnut data={doughnutData(stats.tool_usage)} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#A1A1AA' } } } }} /></div></div>
       </div>
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-5">
-        <div className="card lg:col-span-3">
+      <div className="mt-6 grid items-start gap-6 xl:grid-cols-5">
+        <div className="card xl:col-span-3">
           <div className="mb-2 flex items-center justify-between"><h2 className="font-extrabold">Recent Activities</h2><Link to="/history" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">View all</Link></div>
           <ActivityTable activities={stats.recent_activities} />
         </div>
-        <div className="card lg:col-span-2"><h2 className="mb-4 font-extrabold">Quick Access</h2>
-          <div className="grid grid-cols-2 gap-3">
+        <div className="card xl:col-span-2"><h2 className="mb-4 font-extrabold">Quick Access</h2>
+          <div className="grid grid-cols-2 gap-3 min-[400px]:grid-cols-3 xl:grid-cols-2">
             {TOOLS.slice(0, 8).map(({ name, path, icon: Icon, accent }) => (
               <Link key={path} to={path} className="rounded-2xl border border-paper-border p-4 transition hover:-translate-y-0.5 dark:border-graphite-border">
                 <Icon size={22} className="mb-2" style={{ color: accent }} /><p className="text-sm font-bold leading-snug">{name}</p></Link>
@@ -139,27 +139,27 @@ export function Reports() {
                 className={`chip ${filter === value ? '!border-transparent font-bold text-[#14161F]' : ''}`}
                 style={filter === value ? { background: '#818CF8' } : undefined}>{text}</button>
             ))}
-            <button onClick={download} disabled={downloading} className="btn-tool ml-auto"><Download size={17} />{downloading ? 'Preparing...' : 'Download PDF Report'}</button>
+            <button onClick={download} disabled={downloading} className="btn-tool w-full min-[560px]:ml-auto min-[560px]:w-auto"><Download size={17} />{downloading ? 'Preparing...' : 'Download PDF Report'}</button>
           </div>
 
           {shownEntries.length > 0
             ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{shownEntries.map(([k, v]) => <StatCard key={k} icon={FileText} accent="#818CF8" label={label(k)} value={typeof v === 'boolean' ? (v ? 'Yes' : 'No') : v} />)}</div>
             : <div className="card"><EmptyState title="Nothing under this filter" text="Use the security tools first, or choose a different filter — your summary and PDF report build from real activity." /></div>}
 
-          <div className="grid items-start gap-6 lg:grid-cols-5">
-            <div className="card lg:col-span-3">
+          <div className="grid items-start gap-6 xl:grid-cols-5">
+            <div className="card xl:col-span-3">
               <h2 className="mb-4 font-extrabold">Activity breakdown</h2>
               {numeric.length
-                ? <div className="h-72"><Bar data={chartData({ labels: numeric.map(([k]) => label(k)), data: numeric.map(([, v]) => v) }, 'Count', '#818CF8')} options={chartOptions} /></div>
+                ? <div className="chart-box h-60 sm:h-72"><Bar data={chartData({ labels: numeric.map(([k]) => label(k)), data: numeric.map(([, v]) => v) }, 'Count', '#818CF8')} options={chartOptions} /></div>
                 : <EmptyState title="No chart data yet" text="Run a few checks and your activity counts will chart here." />}
             </div>
-            <div className="card lg:col-span-2">
+            <div className="card xl:col-span-2">
               <h2 className="mb-1 font-extrabold">PDF preview</h2>
               <p className="muted mb-4 text-sm">Exactly what the backend puts in your report:</p>
               <ul className="space-y-2 text-sm">
                 {entries.map(([k, v]) => (
                   <li key={k} className="flex justify-between gap-3 border-b border-paper-border/60 pb-2 last:border-0 dark:border-graphite-border/60">
-                    <span className="muted">{label(k)}</span><b className="text-right">{typeof v === 'boolean' ? (v ? 'Yes' : 'No') : v}</b>
+                    <span className="muted min-w-0 break-words">{label(k)}</span><b className="min-w-0 break-all text-right">{typeof v === 'boolean' ? (v ? 'Yes' : 'No') : v}</b>
                   </li>
                 ))}
                 {!entries.length && <li className="muted">No activity recorded yet.</li>}
@@ -170,9 +170,9 @@ export function Reports() {
 
           {shownNested.map(([group, values]) => (
             <div key={group} className="card"><h2 className="mb-4 font-extrabold capitalize">{label(group)}</h2>
-              <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {Object.entries(values).filter(([, v]) => ['string', 'number', 'boolean'].includes(typeof v)).map(([k, v]) => (
-                  <div key={k} className="inset p-4"><dt className="muted text-sm capitalize">{label(k)}</dt><dd className="mt-1 text-xl font-extrabold">{String(v)}</dd></div>
+                  <div key={k} className="inset min-w-0 p-4"><dt className="muted break-words text-sm capitalize">{label(k)}</dt><dd className="mt-1 break-all text-xl font-extrabold">{String(v)}</dd></div>
                 ))}
               </dl></div>
           ))}
@@ -204,7 +204,7 @@ export function History() {
       <form onSubmit={applyFilters} className="card mb-6 flex flex-col gap-3 !p-4 sm:flex-row">
         <div className="relative flex-1"><Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
           <input className="input pl-10" placeholder="Search result summary..." value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search history" /></div>
-        <select className="input sm:w-56" value={tool} onChange={(e) => setTool(e.target.value)} aria-label="Filter by tool">
+        <select className="input min-w-0 sm:w-56 sm:shrink-0" value={tool} onChange={(e) => setTool(e.target.value)} aria-label="Filter by tool">
           {TOOL_FILTERS.map((t) => <option key={t} value={t}>{t || 'All tools'}</option>)}
         </select>
         <button className="btn-primary">Search</button>
@@ -268,18 +268,18 @@ export function Profile() {
   return (
     <>
       <PageHeader title="My Profile" subtitle="Update your name and password. Your email and role are managed by the system." />
-      <div className="grid items-start gap-6 lg:grid-cols-3">
+      <div className="grid items-start gap-6 xl:grid-cols-3">
         <div className="card text-center">
           <span className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-accent text-4xl font-extrabold text-[#06281D]">{(user?.full_name || 'U').charAt(0).toUpperCase()}</span>
-          <h2 className="mt-4 text-xl font-extrabold">{user?.full_name}</h2>
-          <p className="text-sm text-paper-muted dark:text-muted">{user?.email}</p>
+          <h2 className="mt-4 break-words text-xl font-extrabold">{user?.full_name}</h2>
+          <p className="break-all text-sm text-paper-muted dark:text-muted">{user?.email}</p>
           <span className="badge mt-3 bg-accent/10 capitalize text-emerald-700 dark:text-emerald-300">{user?.role}</span>
           <dl className="mt-6 space-y-2 text-left text-sm">
             <div className="flex justify-between border-b border-paper-border/60 pb-2 dark:border-graphite-border/60"><dt className="text-paper-muted dark:text-muted">Status</dt><dd className="font-semibold">{user?.is_active === false ? 'Inactive' : 'Active'}</dd></div>
             <div className="flex justify-between"><dt className="text-paper-muted dark:text-muted">Member since</dt><dd className="font-semibold">{user?.created_at ? new Date(user.created_at).toLocaleDateString() : '-'}</dd></div>
           </dl>
         </div>
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-6 xl:col-span-2">
           <form onSubmit={saveName} className="card space-y-4">
             <h2 className="font-extrabold">Edit Profile</h2>
             <div><label className="label" htmlFor="profile-name">Full name</label>
@@ -315,14 +315,14 @@ export function Settings() {
   return (
     <>
       <PageHeader title="Settings" subtitle="Personalize CyberShield and manage your account security." />
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 xl:grid-cols-2">
         <div className="card">
           <h2 className="font-extrabold">Appearance</h2>
           <p className="mt-1 text-sm text-paper-muted dark:text-muted">Your theme choice is saved in this browser.</p>
           <div className="mt-5 grid grid-cols-2 gap-3">
             {[['dark', 'Dark Mode', Moon], ['light', 'Light Mode', Sun]].map(([value, label, Icon]) => (
               <button key={value} type="button" onClick={() => setTheme(value)}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-4 font-bold transition ${theme === value ? 'border-accent bg-accent/10 text-emerald-700 dark:text-emerald-300' : 'border-paper-border hover:border-accent dark:border-graphite-border'}`}>
+                className={`flex min-w-0 items-center justify-center gap-2 rounded-xl border px-2 py-4 text-sm font-bold transition min-[400px]:px-4 min-[400px]:text-base ${theme === value ? 'border-accent bg-accent/10 text-emerald-700 dark:text-emerald-300' : 'border-paper-border hover:border-accent dark:border-graphite-border'}`}>
                 <Icon size={19} />{label}</button>
             ))}
           </div>
@@ -330,7 +330,7 @@ export function Settings() {
         </div>
         <div className="card">
           <h2 className="font-extrabold">Account Security</h2>
-          <p className="mt-1 text-sm text-paper-muted dark:text-muted">Signed in as <b className="text-paper-ink dark:text-ink">{user?.email}</b> ({user?.role}).</p>
+          <p className="mt-1 break-all text-sm text-paper-muted dark:text-muted">Signed in as <b className="text-paper-ink dark:text-ink">{user?.email}</b> ({user?.role}).</p>
           <div className="mt-5 flex flex-col gap-3">
             <Link to="/profile" className="btn-primary">Edit Profile</Link>
             <Link to="/profile#change-password" className="btn-secondary">Change Password</Link>

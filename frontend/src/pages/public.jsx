@@ -27,20 +27,20 @@ export function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-graphite-sidebar text-white">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-20">
           <div>
             <span className="badge bg-accent/15 text-emerald-300"><ShieldCheck size={14} className="mr-1" /> Cybersecurity Awareness Platform</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight lg:text-[44px]">Stay safe online with <span className="text-accent">CyberShield</span></h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-300">Check passwords, suspicious links, files, QR codes and emails — then learn safer habits with quizzes, reports and a personal security dashboard.</p>
+            <h1 className="mt-5 break-words text-[32px] font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[44px]">Stay safe online with <span className="text-accent">CyberShield</span></h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">Check passwords, suspicious links, files, QR codes and emails — then learn safer habits with quizzes, reports and a personal security dashboard.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={user ? '/dashboard' : '/register'} className="btn-primary px-7 py-3">{user ? 'Go to Dashboard' : 'Create Free Account'} <ArrowRight size={18} /></Link>
-              <Link to="/features" className="btn-secondary !border-white/20 !bg-white/5 px-7 py-3 !text-white">Explore Features</Link>
+              <Link to={user ? '/dashboard' : '/register'} className="btn-primary w-full px-5 py-3 min-[480px]:w-auto sm:px-7">{user ? 'Go to Dashboard' : 'Create Free Account'} <ArrowRight size={18} /></Link>
+              <Link to="/features" className="btn-secondary w-full !border-white/20 !bg-white/5 px-5 py-3 !text-white min-[480px]:w-auto sm:px-7">Explore Features</Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-300">
               {['10 practical tools', 'Personal activity history', 'Security quiz & reports'].map((t) => <span key={t} className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-accent" />{t}</span>)}
             </div>
           </div>
-          <div className="rounded-2xl border border-graphite-border bg-graphite-card p-6">
+          <div className="min-w-0 rounded-2xl border border-graphite-border bg-graphite-card p-4 sm:p-6">
             <div className="flex items-center justify-between"><h2 className="font-bold">Inside CyberShield</h2><span className="badge bg-accent/15 text-emerald-300">10 tools</span></div>
             <ul className="mt-5 divide-y divide-graphite-border/70">
               {TOOLS.slice(0, 6).map(({ name, icon: Icon, accent, desc }) => (
@@ -55,13 +55,13 @@ export function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="mb-8 text-center"><h2 className="text-3xl font-extrabold">Security tools in one place</h2>
           <p className="mx-auto mt-2 max-w-2xl text-paper-muted dark:text-muted">Every tool gives a clear result with reasons and practical recommendations — not just a score.</p></div>
         <ToolGrid />
       </section>
 
-      <section className="bg-paper-sidebar py-16 dark:bg-graphite-sidebar">
+      <section className="bg-paper-sidebar py-12 dark:bg-graphite-sidebar sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <h2 className="text-center text-3xl font-extrabold">How CyberShield works</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -74,7 +74,7 @@ export function Home() {
                 <h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-paper-muted dark:text-muted">{text}</p></div>
             ))}
           </div>
-          <div className="mt-12 rounded-2xl border border-graphite-border bg-graphite-sidebar p-8 text-center text-white sm:p-12">
+          <div className="mt-12 rounded-2xl border border-graphite-border bg-graphite-sidebar p-5 text-center text-white sm:p-12">
             <h2 className="text-2xl font-extrabold sm:text-3xl">One careful click can stop a scam.</h2>
             <p className="mx-auto mt-2 max-w-xl text-zinc-300">Check before you trust — links, QR codes, emails and passwords.</p>
             <Link to={user ? '/tools/url-analyzer' : '/register'} className="btn-primary mt-6 px-7 py-3">{user ? 'Check a Link Now' : 'Start Protecting Yourself'}</Link>
@@ -86,7 +86,7 @@ export function Home() {
 }
 
 function SimplePage({ title, subtitle, children }) {
-  return <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6"><PageHeader title={title} subtitle={subtitle} />{children}</section>
+  return <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14"><PageHeader title={title} subtitle={subtitle} />{children}</section>
 }
 
 export function About() {
@@ -145,11 +145,11 @@ export function Awareness() {
         <div className="space-y-3 lg:col-span-2">
           {TIPS.map(([title, text], i) => (
             <div key={title} className="card !p-0 overflow-hidden">
-              <button type="button" onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-bold">
+              <button type="button" onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left font-bold sm:gap-4 sm:px-6">
                 <span className="flex items-center gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-sm text-emerald-600 dark:text-emerald-300">{i + 1}</span>{title}</span>
                 <span className="text-emerald-500">{open === i ? '−' : '+'}</span>
               </button>
-              {open === i && <p className="px-6 pb-5 pl-[4.25rem] text-sm leading-relaxed text-paper-muted dark:text-muted">{text}</p>}
+              {open === i && <p className="px-4 pb-5 text-sm leading-relaxed sm:px-6 sm:pl-[4.25rem] text-paper-muted dark:text-muted">{text}</p>}
             </div>
           ))}
         </div>
@@ -217,7 +217,7 @@ export function Contact() {
         <div className="space-y-5">
           <div className="card"><h3 className="font-bold">Project</h3><p className="mt-1 text-sm text-paper-muted dark:text-muted">CyberShield — Cybersecurity Awareness &amp; Analysis Platform, a BS IT university project.</p></div>
           <div className="card"><h3 className="font-bold">Before you write</h3><p className="mt-1 text-sm text-paper-muted dark:text-muted">Many answers are on the Awareness and Features pages.</p>
-            <div className="mt-4 flex gap-2"><Link to="/awareness" className="btn-secondary flex-1">Awareness</Link><Link to="/features" className="btn-secondary flex-1">Features</Link></div></div>
+            <div className="mt-4 flex flex-col gap-2 min-[400px]:flex-row"><Link to="/awareness" className="btn-secondary flex-1">Awareness</Link><Link to="/features" className="btn-secondary flex-1">Features</Link></div></div>
         </div>
       </div>
     </SimplePage>

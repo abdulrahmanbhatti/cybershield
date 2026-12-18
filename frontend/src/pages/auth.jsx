@@ -8,9 +8,9 @@ import { isValidEmail } from '../utils/helpers.js'
 
 function AuthCard({ title, subtitle, children, footer }) {
   return (
-    <section className="flex items-center justify-center bg-paper-bg px-4 py-14 dark:bg-graphite-bg">
+    <section className="flex items-center justify-center bg-paper-bg px-3 py-8 dark:bg-graphite-bg min-[400px]:px-4 sm:py-14">
       <div className="w-full max-w-md">
-        <div className="card !p-8 shadow-xl">
+        <div className="card !p-5 shadow-xl sm:!p-8">
           <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-accent text-[#06281D]"><ShieldCheck size={28} /></span>
           <h1 className="text-2xl font-extrabold">{title}</h1>
           <p className="mb-6 mt-1 text-sm text-paper-muted dark:text-muted">{subtitle}</p>
